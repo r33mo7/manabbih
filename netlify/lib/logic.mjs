@@ -32,6 +32,30 @@ export function due(rec, now) {
       }
     });
   }
+  if (L.wd <= 4 && Array.isArray(rec.days) && rec.days[L.wd] && rec.hd) {
+    const HD = "تذكير حضوري: ادخلي على تطبيق «حضوري» وتأكدي من لوحة الأداء.";
+    if (rec.hd.amOn) {
+      const [h, m] = String(rec.hd.am || "06:45").split(":").map(Number);
+      const d = L.min - (h * 60 + m);
+      const key = `${L.date}-am`;
+      if (!Number.isNaN(d) && d >= 0 && d <= 2 && !rec.sent[key]) { rec.sent[key] = 1; out.push({ body: HD }); }
+    }
+    if (rec.hd.endOn && Array.isArray(rec.p)) {
+      let last = null;
+      rec.p.forEach((p) => {
+        if (p && p[1] && p[2] && p[2][L.wd]) {
+          const [h, m] = String(p[0]).split(":").map(Number);
+          const e = h * 60 + m + (rec.dur || 45);
+          if (!Number.isNaN(e) && (last === null || e > last)) last = e;
+        }
+      });
+      const key = `${L.date}-end`;
+      if (last !== null) {
+        const d = L.min - last;
+        if (d >= 0 && d <= 2 && !rec.sent[key]) { rec.sent[key] = 1; out.push({ body: HD }); }
+      }
+    }
+  }
   const keep = [];
   for (const t of rec.tasks || []) {
     if (now >= t.at) {

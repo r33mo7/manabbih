@@ -136,11 +136,11 @@ header.top h1{margin:14px 0 0}
 
 <section class="card">
   <h2><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>توقيت الدوام</h2>
-  <p class="sub">اختاري التوقيت وتتعدّل أوقات الحصص السبع تلقائياً الصيفي والشتوي: حصة 45 دقيقة، استراحة 25 دقيقة قبل الرابعة و10 دقائق قبل السابعة. رمضان: حصة 35 دقيقة وفسحة من 12:00 إلى 12:10 قبل السادسة.</p>
+  <p class="sub">اختاري التوقيت وتتعدّل أوقات الحصص السبع تلقائياً الصيفي والشتوي: حصة 45 دقيقة، استراحة 25 دقيقة قبل الرابعة و20 دقيقة قبل السابعة. رمضان: حصة 35 دقيقة وفسحة من 12:00 إلى 12:10 قبل السادسة.</p>
   <div class="chips">
-    <button class="b2" data-tpl="07:00" data-off="0,45,90,160,205,250,305">الدوام الصيفي (7:00)</button>
-    <button class="b2" data-tpl="07:15" data-off="0,45,90,160,205,250,305">الدوام الشتوي (7:15)</button>
-    <button class="b2" data-tpl="09:00" data-off="0,35,70,105,140,190,225">دوام رمضان (9:00)</button>
+    <button class="b2" data-tpl="07:00" data-off="0,45,90,160,205,250,315" data-dur="45">الدوام الصيفي (7:00)</button>
+    <button class="b2" data-tpl="07:15" data-off="0,45,90,160,205,250,315" data-dur="45">الدوام الشتوي (7:15)</button>
+    <button class="b2" data-tpl="09:00" data-off="0,35,70,105,140,190,225" data-dur="35">دوام رمضان (9:00)</button>
   </div>
   <p class="note" id="tn" style="margin:8px 0 0">يمكنك بعدها تعديل وقت أي حصة من الجدول.</p>
 </section>
@@ -177,6 +177,13 @@ header.top h1{margin:14px 0 0}
   <h2><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>أيام العمل العامة</h2>
   <p class="sub">من الأحد إلى الخميس فقط. الجمعة والسبت مستبعدتان تلقائياً ولا تصدر فيهما أي تنبيهات.</p>
   <div class="chips" id="days"></div>
+</section>
+
+<section class="card">
+  <h2>تذكير تطبيق حضوري</h2>
+  <p class="sub">تنبيه يذكّرك بالدخول على تطبيق «حضوري» والتأكد من لوحة الأداء، من الأحد إلى الخميس.</p>
+  <div class="opt"><div><b>تذكير الصباح</b><small>قبل بداية اليوم الدراسي.</small></div><input type="time" id="hdAm" aria-label="وقت تذكير الصباح"><label class="sw"><input type="checkbox" id="hdAmOn" aria-label="تفعيل تذكير الصباح"><i></i></label></div>
+  <div class="opt"><div><b>تذكير بعد آخر حصة</b><small>عند انتهاء آخر حصة مفعّلة في اليوم: بعد السابعة من الأحد إلى الثلاثاء، وبعد السادسة الأربعاء والخميس.</small></div><label class="sw"><input type="checkbox" id="hdEndOn" aria-label="تفعيل تذكير بعد آخر حصة"><i></i></label></div>
 </section>
 
 <section class="card">
@@ -221,20 +228,25 @@ header.top h1{margin:14px 0 0}
 (function(){
 var AR=['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة'];
 var DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];
-var DEF=['07:00','07:45','08:30','09:40','10:25','11:10','12:05'];
+var DEF=['07:00','07:45','08:30','09:40','10:25','11:10','12:15'];
 var OFF=[0,45,90,135,180,225,270];
 var KEY='manabbih.v2';
 var QUOTES=['المعلمة تزرع اليوم بذرة، وتحصد الأمة غداً جيلاً يضيء دروبها.','في كل حصة تدخلينها، تبنين إنساناً قبل أن تلقّني درساً.','أثرُكِ في طالباتكِ يبقى حيّاً حين تنتهي الدروس وتُطوى الدفاتر.','كلمة تشجيع منكِ اليوم قد تغيّر مسار طالبة طوال عمرها.','أنتِ لا تعلّمين مادة فقط، بل تصنعين ثقةً وأحلاماً وبدايات.','مهنتكِ هي المهنة التي تُخرِّج كل المهن.','صبركِ في الصف اليوم هو نجاح طالباتكِ غداً.','ابتسامتكِ في أول الحصة تفتح قلوباً قبل أن تفتح الكتب.','كل طالبة تتعلم على يدكِ هي قصة نجاح تحمل بصمتكِ.','بعض الأعمال تظهر نتائجها بعد سنوات، وعملكِ من أجمل هذه الأعمال.','تعبكِ في التحضير والشرح لا يضيع؛ إنه استثمار في عقول وقلوب.','أنتِ النور الذي يرى به كثيرٌ من الصغار طريقهم.','يوم جديد، وفصل جديد، وفرصة جديدة لتصنعي فرقاً.','حين تؤمنين بالطالبة، تبدأ هي بالإيمان بنفسها.','قيمة المعلمة لا تُقاس بالأجر، بل بالأجيال التي ربّتها.','من بين يديكِ يتخرّج الطبيب والمهندسة والمعلمة والقائدة.','ما تغرسينه من حب العلم اليوم سيثمر ما بقيت الحياة.','بدايتكِ المنظمة الهادئة تجعل الحصة أجمل لكِ ولطالباتكِ.','أن تكوني قدوة حسنة أبلغ أثراً من ألف نصيحة.','شكراً لأنكِ تحملين رسالة العلم بإخلاص كل صباح.','كل جهد صادق تبذلينه يصنع فرقاً حتى لو لم يُشكر في حينه.','المعلمة الملهِمة تجعل التعلّم متعة، والمدرسة بيتاً ثانياً.','ما أجمل أن يُذكر اسمكِ بعد سنين بكل خير ودعاء!','إنجاز اليوم: طالبة فهمت، وأخرى ابتسمت، وثالثة أحبّت العلم.','عملكِ رسالة، ورسالتكِ من أشرف الرسائل.','أنتِ تصنعين المستقبل بيدٍ تحمل قلماً وقلباً كبيراً.','اجعلي اليوم يوماً تُلهمين فيه طالبة واحدة على الأقل.','النجاح الحقيقي أن ترَي طالبتكِ تتفوق وتقول: علّمتني معلمتي.','معلمة تحب عملها، طالبات يحببن العلم.','ثقي أن ما تقدّمينه يصل، وإن لم يُقَل لكِ ذلك كل يوم.'];
 var qDay=-1;var push={state:'idle',busy:0,sub:null};var pt=null;
-var S={days:[1,1,1,1,1],p:DEF.map(function(t){return [t,1,[1,1,1,1,1]]}),armed:false,cf:{on:1,min:10},awake:1,tasks:[],hint:1};
+var S={days:[1,1,1,1,1],p:DEF.map(function(t,i){return [t,1,i===6?[1,1,1,0,0]:[1,1,1,1,1]]}),armed:false,cf:{on:1,min:10},awake:1,tasks:[],hint:1,dur:45,hd:{am:'06:45',amOn:1,endOn:1},m3:0};
 try{
   var r=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('manabbih.v1'));
   if(r&&r.p&&r.p.length===7){
     S.days=r.days||S.days;
     r.p.forEach(function(x,i){S.p[i]=[x[0],x[1],x[2]||[1,1,1,1,1]]});
     S.armed=!!r.armed;if(r.cf)S.cf=r.cf;if(r.awake!=null)S.awake=r.awake;if(r.tasks)S.tasks=r.tasks;if(r.hint!=null)S.hint=r.hint;
+    if(r.dur)S.dur=r.dur;if(r.hd)S.hd=r.hd;S.m3=r.m3||0;
   }
 }catch(e){}
+if(!S.m3){S.m3=1;S.p[6][2]=[1,1,1,0,0];
+  var a6=S.p[5][0].split(':'),a7=S.p[6][0].split(':');
+  if((+a7[0]*60+ +a7[1])-(+a6[0]*60+ +a6[1])===55){var mm=+a6[0]*60+ +a6[1]+65;S.p[6][0]=('0'+Math.floor(mm/60)).slice(-2)+':'+('0'+mm%60).slice(-2)}
+}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}clearTimeout(pt);pt=setTimeout(function(){pushSync()},800)}
 var $=function(i){return document.getElementById(i)};
 function pad(n){return (n<10?'0':'')+n}
@@ -289,14 +301,15 @@ AR.forEach(function(n,i){
 });
 function sync(){rows.forEach(function(r,i){r.t.value=S.p[i][0]})}
 sync();
-function shiftTo(first,off){
+function shiftTo(first,off,dur){
+  S.dur=dur||45;
   var a=first.split(':'),b=+a[0]*60+ +a[1];
   S.p.forEach(function(p,i){var m=b+off[i];p[0]=pad(Math.floor(m/60))+':'+pad(m%60)});
   save();sync();tick();
   $('tn').textContent='تم ضبط الحصة الأولى على '+fmt(S.p[0][0])+' والسابعة على '+fmt(S.p[6][0])+'.';
 }
-Array.prototype.forEach.call(document.querySelectorAll('[data-tpl]'),function(b){b.onclick=function(){shiftTo(b.getAttribute('data-tpl'),b.getAttribute('data-off').split(',').map(Number))}});
-$('reset').onclick=function(){S.p.forEach(function(p,i){p[0]=DEF[i]});save();sync();tick()};
+Array.prototype.forEach.call(document.querySelectorAll('[data-tpl]'),function(b){b.onclick=function(){shiftTo(b.getAttribute('data-tpl'),b.getAttribute('data-off').split(',').map(Number),+b.getAttribute('data-dur'))}});
+$('reset').onclick=function(){S.dur=45;S.p.forEach(function(p,i){p[0]=DEF[i]});save();sync();tick()};
 
 /* options */
 var cm=$('cfMin');
@@ -311,6 +324,11 @@ $('awake').checked=!!S.awake;
 $('awake').onchange=function(){S.awake=this.checked?1:0;save();S.awake?wake():unwake()};
 if(!S.hint)$('hint').style.display='none';
 $('hideHint').onclick=function(){S.hint=0;save();$('hint').style.display='none'};
+
+$('hdAm').value=S.hd.am;$('hdAmOn').checked=!!S.hd.amOn;$('hdEndOn').checked=!!S.hd.endOn;
+$('hdAm').onchange=function(){if(this.value){S.hd.am=this.value;save()}};
+$('hdAmOn').onchange=function(){S.hd.amOn=this.checked?1:0;save()};
+$('hdEndOn').onchange=function(){S.hd.endOn=this.checked?1:0;save()};
 
 /* tasks */
 function renderTasks(){
@@ -342,9 +360,10 @@ var ringTimer=null,pend={},fired={};
 function show(title,sub,cls){
   $('ovt').textContent=title;$('ovs').textContent=sub||'';
   $('plat').style.display=cls?'none':'';
+  $('ok').textContent=cls?'تم — إيقاف الصوت':'تم التحضير — إيقاف الصوت';
   $('ov').className='show';
   bell();var n=0;clearInterval(ringTimer);
-  ringTimer=setInterval(function(){if(++n>=4){clearInterval(ringTimer);return}bell()},6000);
+  ringTimer=setInterval(function(){if(++n>=10){clearInterval(ringTimer);return}bell()},6000);
   try{if(navigator.vibrate)navigator.vibrate([300,150,300,150,300])}catch(e){}
   notify(title,sub);
 }
@@ -364,6 +383,8 @@ function classAlert(i,second){
     if(S.cf.on)pend[i]=Date.now()+S.cf.min*60000}
 }
 $('ok').onclick=function(){$('ov').className='';clearInterval(ringTimer);pend={}};
+function lastEnd(g){var m=null;for(var i=0;i<7;i++){if(S.p[i][1]&&S.p[i][2][g]){var a=S.p[i][0].split(':'),e=+a[0]*60+ +a[1]+(S.dur||45);if(m===null||e>m)m=e}}return m}
+function hdAlert(w){show(w==='am'?'صباح الخير — تذكير حضوري':'تذكير حضوري بعد آخر حصة','ادخلي على تطبيق «حضوري» وتأكدي من لوحة الأداء.',1)}
 
 /* next */
 function nextInfo(now){
@@ -394,6 +415,11 @@ function tick(){
         var k=now.toDateString()+i;
         if(S.p[i][1]&&S.p[i][2][g]&&S.p[i][0]===hm&&!fired[k]){fired[k]=1;classAlert(i,false)}
       }
+    }
+    if(g<=4&&S.days[g]){
+      var hm2=pad(now.getHours())+':'+pad(now.getMinutes()),dk=now.toDateString();
+      if(S.hd.amOn&&S.hd.am===hm2&&!fired[dk+'am']){fired[dk+'am']=1;hdAlert('am')}
+      if(S.hd.endOn){var le=lastEnd(g);if(le!==null&&pad(Math.floor(le/60))+':'+pad(le%60)===hm2&&!fired[dk+'end']){fired[dk+'end']=1;hdAlert('end')}}
     }
     for(var j in pend){if(Date.now()>=pend[j]){delete pend[j];classAlert(+j,true)}}
     for(var q=S.tasks.length-1;q>=0;q--){
@@ -460,7 +486,7 @@ function b64(s){var p='='.repeat((4-s.length%4)%4),r=(s+p).replace(/-/g,'+').rep
 function post(body){return fetch('/.netlify/functions/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}
 function pushSync(){
   if(push.state!=='on'||!push.sub||!S.armed)return;
-  post({sub:push.sub,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,days:S.days,p:S.p,tasks:S.tasks}).then(function(r){if(!r.ok)push.state='fail'}).catch(function(){push.state='fail'});
+  post({sub:push.sub,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,days:S.days,p:S.p,tasks:S.tasks,hd:S.hd,dur:S.dur}).then(function(r){if(!r.ok)push.state='fail'}).catch(function(){push.state='fail'});
 }
 function pushOn(){
   if(push.busy)return;push.busy=1;
@@ -474,7 +500,7 @@ function pushOn(){
       var sub=await reg.pushManager.getSubscription();
       if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(key)});
       push.sub=sub.toJSON();push.state='on';
-      var r=await post({sub:push.sub,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,days:S.days,p:S.p,tasks:S.tasks});
+      var r=await post({sub:push.sub,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,days:S.days,p:S.p,tasks:S.tasks,hd:S.hd,dur:S.dur});
       if(!r.ok)push.state='fail';
     }catch(e){push.state='fail'}
     push.busy=0;status();

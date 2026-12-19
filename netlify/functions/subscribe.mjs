@@ -21,6 +21,8 @@ export default async (req) => {
     days: b.days.map((x) => (x ? 1 : 0)),
     p: b.p.map((p) => [String(p[0]).slice(0, 5), p[1] ? 1 : 0, Array.isArray(p[2]) ? p[2].map((x) => (x ? 1 : 0)) : [1, 1, 1, 1, 1]]),
     tasks: Array.isArray(b.tasks) ? b.tasks.slice(0, 20).map((t) => ({ text: String(t.text || "").slice(0, 120), at: Number(t.at) || 0 })) : [],
+    hd: { am: String((b.hd && b.hd.am) || "06:45").slice(0, 5), amOn: b.hd && b.hd.amOn ? 1 : 0, endOn: b.hd && b.hd.endOn ? 1 : 0 },
+    dur: Number(b.dur) === 35 ? 35 : 45,
     sent: (old && old.sent) || {},
     at: Date.now(),
   });
